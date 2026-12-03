@@ -76,6 +76,7 @@
 
     color: #543b1f;
     font-size: 0.8rem;
+    font-weight: 600;
     line-height: 1.55;
     text-align: center;
 }
@@ -421,4 +422,134 @@ body {
     background-repeat: no-repeat;
     background-attachment: fixed;
     min-height: 100vh;
+}
+
+/* Small circular help icons */
+.help-icon {
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+    padding: 0;
+    margin-left: 5px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.help-icon:hover {
+    background: white;
+    color: var(--green);
+    transform: none;
+}
+
+.tab.active .help-icon {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.tab.active .help-icon:hover {
+    background: var(--green);
+    color: white;
+}
+
+/* Help information popup */
+.help-popup {
+    position: fixed;
+    z-index: 3000;
+    width: min(320px, calc(100vw - 30px));
+    padding: 15px 18px;
+    background: white;
+    color: #394b3d;
+    border: 1px solid #dce5dd;
+    border-radius: 9px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.18);
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.help-popup[hidden] {
+    display: none;
+}
+
+.help-popup-close {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+
+    border: none;
+    background: transparent;
+    color: #394b3d;
+
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 5px;
+}
+
+.help-popup-close:hover {
+    color: red;
+    background: transparent;
+    transform: none;
+}
+
+.help-popup p {
+    margin: 0;
+    padding-right: 15px;
+}
+
+
+/* Habitat-specific information icons */
+.habitat-help-icon {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    padding: 0;
+    margin-left: 6px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 1px solid var(--green);
+    background: transparent;
+    color: var(--green);
+
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.habitat-help-icon:hover {
+    background: var(--green);
+    color: white;
+    transform: none;
+}
+
+/* Keep habitat labels and icons neatly aligned */
+#habitat_type .form-check {
+    display: flex;
+    align-items: center;
+    min-height: 26px;
+}
+
+#habitat_type .form-check-input {
+    flex-shrink: 0;
+}
+
+#habitat_type .form-check-label {
+    margin-left: 2px;
 }
