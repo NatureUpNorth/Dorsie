@@ -86,7 +86,8 @@ function searchAddress() {
 
 
             } else {
-                alert("Address not found. Please try another search.");
+                document.getElementById('noResults').showModal();
+                //alert("Address not found. Please check your spelling, make the search more generic, or try another search.");
                 resultsSidebar.classList.remove('active');
                 resultsSidebar.innerHTML = '';
             }
