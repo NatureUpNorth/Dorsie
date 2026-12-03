@@ -7,6 +7,12 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
 
+function calc_distance(toCalc, center){
+    // calculate the distance for a search result
+    // approximate distance
+    return center.distanceTo([parseFloat(toCalc.lat), parseFloat(toCalc.lon)]);
+}
+
 
 // --- Load and draw St. Lawrence County boundary polygon ---
 fetch('https://nominatim.openstreetmap.org/search?county=St.+Lawrence+County&state=New+York&polygon_geojson=1&format=json')
@@ -54,30 +60,31 @@ function searchAddress() {
     // For filtering of search to favor canton
 
     // Create the viewbox to filter search results: <min_longitude>,<max_latitude>,<max_longitude>,<min_latitude>
-    const viewbox = "-75.8000,45.0000,-74.5000,44.1000";
+    const viewbox = "-77.563477,43.245203,-73.278809,45.521744";
 
     // Construct the URL
-    const apiUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchInput)}&limit=8&viewbox=${viewbox}&bounded=1`;
+    const apiUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchInput)}&limit=40&viewbox=${viewbox}&bounded=1`;
 
     // Call Nominatim API
     fetch(apiUrl)
         .then(response => response.json())
         .then(data => {
             if (data && data.length > 0) {
-                // Store results
-                currentSearchResults = data;
+                const centerPt = map.getCenter();
+
+                // Sort results closest to map center
+                const sortedResults = [...data].sort((a, b) => {
+                    return calc_distance(a, centerPt) - calc_distance(b, centerPt);
+                });
+
+                // Store sorted results
+                currentSearchResults = sortedResults;
                 selectedResultIndex = -1;
 
                 // Display results in sidebar
-                displaySearchResults(data);
+                displaySearchResults(sortedResults.slice(0, 9));
 
-                // Auto-zoom to first result bounds
-                const firstResult = data[0];
-                const bounds = [
-                    [parseFloat(firstResult.boundingbox[0]), parseFloat(firstResult.boundingbox[2])],
-                    [parseFloat(firstResult.boundingbox[1]), parseFloat(firstResult.boundingbox[3])]
-                ];
-                map.fitBounds(bounds);
+
             } else {
                 alert("Address not found. Please try another search.");
                 resultsSidebar.classList.remove('active');
