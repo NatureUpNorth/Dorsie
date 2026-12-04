@@ -34,13 +34,53 @@
 
     <!-- TABS -->
     <div class="tabs">
-        <div class="tab active" data-target="upload">Upload</div>
-        <div class="tab" data-target="affiliation">Affiliation</div>
-        <div class="tab" data-target="habitat">Habitat</div>
-        <div class="tab" data-target="dates">Date</div>
-        <div class="tab" data-target="location">Location</div>
-        <div class="tab" data-target="submit">Submit</div>
-    </div>
+        <div class="tab active" data-target="upload">
+            Upload
+            <button type="button" class="help-icon"
+                    data-help="Select the folder containing your trail-camera photographs and videos. You can also drag and drop a folder into the upload area."
+                    aria-label="Upload instructions">?</button>
+        </div>
+
+        <div class="tab" data-target="affiliation">
+            Affiliation
+            <button type="button" class="help-icon"
+                    data-help="Tell us whether you are participating as an individual volunteer or as part of a school, university, or community organization."
+                    aria-label="Affiliation instructions">?</button>
+        </div>
+
+        <div class="tab" data-target="habitat">
+            Habitat
+            <button type="button" class="help-icon"
+                    data-help="Select all habitat types that describe the location where your camera was placed. Also indicate whether the location is urban, suburban, rural, or wild."
+                    aria-label="Habitat instructions">?</button>
+        </div>
+
+        <div class="tab" data-target="dates">
+            Date
+            <button type="button" class="help-icon"
+                    data-help="Enter the date when the camera was deployed and the date when it was retrieved."
+                    aria-label="Date instructions">?</button>
+        </div>
+
+        <div class="tab" data-target="location">
+            Location
+            <button type="button" class="help-icon"
+                    data-help="Search for the camera location or click directly on the map. Save the coordinates once you have selected the correct location."
+                    aria-label="Location instructions">?</button>
+        </div>
+
+        <div class="tab" data-target="submit">
+            Submit
+            <button type="button" class="help-icon"
+                    data-help="Enter your camera information, add any additional comments, and submit your completed observation."
+                    aria-label="Submission instructions">?</button>
+        </div>
+</div>
+
+<div id="helpPopup" class="help-popup" role="status" hidden>
+    <button type="button" class="help-popup-close" aria-label="Close help">&times;</button>
+    <p id="helpPopupText"></p>
+</div>
 
     <div class="container mt-0">
 
@@ -129,84 +169,144 @@
                 </div>
             </div>
 
+
             <!-- Habitat Section -->
             <div id="habitat" class="section">
                 <h2>Habitat and Urbanization</h2>
+
                 <div class="form-container" style="display: flex; justify-content:left; align-items:flex-start; gap:20%;">
+
                     <div id="habitat_type" style="margin-left:5%; width:35%">
-                        <p> Which of the following terms would characterize the habitat in the location where the camera was placed? (check all that apply) </p>
+                        <p>
+                            Which of the following terms would characterize the habitat
+                            in the location where the camera was placed?
+                            (check all that apply)
+                        </p>
+
                         <div class="form-check">
-                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" value="deciduous forest">
-                            <label for="habitat">Deciduous Forest</label>
+                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" id="deciduousForest" value="deciduous forest">
+                            <label class="form-check-label" for="deciduousForest">Deciduous Forest</label>
+                            <button type="button" class="habitat-help-icon"
+                                data-help="A forest dominated by trees that lose their leaves during a particular season, usually autumn. Examples include maple, oak, and birch forests."
+                                aria-label="Deciduous Forest information">i</button>
                         </div>
+
                         <div class="form-check">
-                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" value="mixed forest">
-                            <label class="form-check-label">Mixed Forest</label>
+                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" id="mixedForest" value="mixed forest">
+                            <label class="form-check-label" for="mixedForest">Mixed Forest</label>
+                            <button type="button" class="habitat-help-icon"
+                                data-help="A forest containing a mixture of deciduous trees, which lose their leaves seasonally, and evergreen trees, which retain their foliage throughout the year."
+                                aria-label="Mixed Forest information">i</button>
                         </div>
+
                         <div class="form-check">
-                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" value="evergreen forest">
-                            <label class="form-check-label">Evergreen Forest</label>
+                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" id="evergreenForest" value="evergreen forest">
+                            <label class="form-check-label" for="evergreenForest">Evergreen Forest</label>
+                            <button type="button" class="habitat-help-icon"
+                                data-help="A forest dominated by trees that retain their foliage throughout the year. Examples include forests dominated by pine, spruce, or fir trees."
+                                aria-label="Evergreen Forest information">i</button>
                         </div>
+
                         <div class="form-check">
-                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" value="plantation forest">
-                            <label class="form-check-label">Plantation Forest</label>
+                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" id="plantationForest" value="plantation forest">
+                            <label class="form-check-label" for="plantationForest">Plantation Forest</label>
+                            <button type="button" class="habitat-help-icon"
+                                data-help="A forest established through the intentional planting and management of trees, often for timber production or other commercial purposes."
+                                aria-label="Plantation Forest information">i</button>
                         </div>
+
                         <div class="form-check">
-                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" value="natural field">
-                            <label class="form-check-label">Natural Field or Meadow (Old Field)</label>
+                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" id="naturalField" value="natural field">
+                            <label class="form-check-label" for="naturalField">Natural Field or Meadow (Old Field)</label>
+                            <button type="button" class="habitat-help-icon"
+                                data-help="An open area dominated by grasses, wildflowers, and other non-woody plants, rather than trees. An old field may be land that was previously farmed but has since returned to more natural vegetation."
+                                aria-label="Natural Field or Meadow information">i</button>
                         </div>
+
                         <div class="form-check">
-                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" value="agricultural field">
-                            <label class="form-check-label">Agricultural Field</label>
+                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" id="agriculturalField" value="agricultural field">
+                            <label class="form-check-label" for="agriculturalField">Agricultural Field</label>
+                            <button type="button" class="habitat-help-icon"
+                                data-help="Land actively used for agricultural activities, such as growing crops or raising livestock. Examples include cultivated crop fields and managed pastures."
+                                aria-label="Agricultural Field information">i</button>
                         </div>
+
                         <div class="form-check">
-                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" value="public park/school grounds">
-                            <label class="form-check-label">Public Park/School Grounds</label>
+                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" id="publicPark" value="public park/school grounds">
+                            <label class="form-check-label" for="publicPark">Public Park/School Grounds</label>
+                            <button type="button" class="habitat-help-icon"
+                                data-help="Outdoor green spaces associated with public parks or school properties. These may include maintained lawns, recreational areas, and landscaped grounds."
+                                aria-label="Public Park and School Grounds information">i</button>
                         </div>
+
                         <div class="form-check">
-                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" value="home lawn">
-                            <label class="form-check-label">Home Lawn</label>
+                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" id="homeLawn" value="home lawn">
+                            <label class="form-check-label" for="homeLawn">Home Lawn</label>
+                            <button type="button" class="habitat-help-icon"
+                                data-help="A maintained grassy area surrounding a residential property, typically kept short through regular mowing."
+                                aria-label="Home Lawn information">i</button>
                         </div>
+
                         <div class="form-check">
-                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" value="garden">
-                            <label class="form-check-label">Garden</label>
+                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" id="garden" value="garden">
+                            <label class="form-check-label" for="garden">Garden</label>
+                            <button type="button" class="habitat-help-icon"
+                                data-help="An area where plants are intentionally cultivated, such as flowers, vegetables, herbs, or ornamental shrubs."
+                                aria-label="Garden information">i</button>
                         </div>
+
                         <div class="form-check">
-                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" value="wetland edge">
-                            <label class="form-check-label">Wetland Edge</label>
+                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" id="wetlandEdge" value="wetland edge">
+                            <label class="form-check-label" for="wetlandEdge">Wetland Edge</label>
+                            <button type="button" class="habitat-help-icon"
+                                data-help="The transitional area along the boundary of a wetland, such as a marsh, swamp, or bog, where wetland vegetation meets drier land."
+                                aria-label="Wetland Edge information">i</button>
                         </div>
+
                         <div class="form-check">
-                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" value="edge between two habitats">
-                            <label class="form-check-label">Edge Between Two Habitats</label>
+                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" id="habitatEdge" value="edge between two habitats">
+                            <label class="form-check-label" for="habitatEdge">Edge Between Two Habitats</label>
+                            <button type="button" class="habitat-help-icon"
+                                data-help="An area where two distinct habitat types meet or transition into one another. For example, the boundary between a forest and an open meadow."
+                                aria-label="Edge Between Two Habitats information">i</button>
                         </div>
+
                         <div class="form-check">
-                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" value="other">
-                            <label class="form-check-label">Other</label>
+                            <input class="form-check-input habitat-checkbox" type="checkbox" name="habitat" id="otherHabitat" value="other">
+                            <label class="form-check-label" for="otherHabitat">Other</label>
+                            <button type="button" class="habitat-help-icon"
+                                data-help="Select this option if the camera location is in a habitat that is not adequately described by any of the other categories."
+                                aria-label="Other Habitat information">i</button>
                         </div>
                     </div>
-                    
+
                     <div id="urbanization_type" style="width:35%">
-                        <!--<h5> Urbanization </h5>-->
-                        <p> How urbanized is the location where the camera was placed? </p>
+                        <p>How urbanized is the location where the camera was placed?</p>
+
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="urbanization" value="urban" required>
                             <label class="form-check-label">Urban</label>
                         </div>
+
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="urbanization" value="suburban">
                             <label class="form-check-label">Suburban</label>
                         </div>
+
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="urbanization" value="rural">
                             <label class="form-check-label">Rural</label>
                         </div>
+
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="urbanization" value="wild">
                             <label class="form-check-label">Wild</label>
                         </div>
                     </div>
+
                 </div>
             </div>
+
 
             <!-- Date Section -->
             <div id="dates" class="section">
@@ -227,7 +327,9 @@
             <!-- Location Section -->
             <div id="location" class="section">
                 <h2>Location</h2>
-                <p>Select the camera deployment location by clicking on the map or search results</p>
+                <p>Select the camera deployment location by: </p>
+                <p style="margin-left: 5%;"> 1. Clicking and dragging on the map OR </p>
+                <p style="margin-left: 5%;"> 2. Use the address search bar to find and select a place nearest the deployment, then click and drag on the map to get the exact spot </p>
                 <div class="search-container">
                     <input id="searchInput" type="text" class="form-control" placeholder="Search address or location..." style="margin-bottom: 10px;">
                 </div>
@@ -236,6 +338,10 @@
                         <div id="map"></div>
                     </div>
                     <div id="resultsSidebar" class="results-sidebar"></div>
+                    <dialog id="noResults">
+                      <p>Address not found. Please check your spelling, or try another search.</p>
+                      <button onclick="this.closest('dialog').close()">Got it</button>
+                    </dialog>
                 </div>
 
                 <!-- Make sure you put this AFTER Leaflet's CSS -->

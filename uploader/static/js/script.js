@@ -15,6 +15,21 @@ document.querySelectorAll(".tab").forEach(tab => {
     });
 });
 
+// EXIT WARNING
+let isSubmitting = false;
+
+window.addEventListener("beforeunload", function (event) {
+    if (!isSubmitting) {
+        event.preventDefault();
+        event.returnValue = "";
+    }
+});
+
+// recognizing submissions made by pressing Enter instead of submit button
+document.getElementById("mainForm").addEventListener("submit", function () {
+    isSubmitting = true;
+});
+
 // SUBMIT VALIDATION
 document.getElementById("submitAll").addEventListener("click", function (event) {
     event.preventDefault(); // prevents form from submitting immediately when submit button is clicked
@@ -80,6 +95,9 @@ document.getElementById("submitAll").addEventListener("click", function (event) 
         firstInvalidTab.click(); // automatically opens the first tab with errors
         return;
     }
+
+    // Submission is valid, so allow the page to close without displaying the exit warning.
+    isSubmitting = true;
 
     document.getElementById("mainForm").submit();
 });
@@ -291,4 +309,67 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     });
+});
+
+// TAB HELP POPUPS
+const helpPopup = document.getElementById("helpPopup");
+const helpPopupText = document.getElementById("helpPopupText");
+const helpPopupClose = document.querySelector(".help-popup-close");
+
+document.querySelectorAll(".help-icon, .habitat-help-icon").forEach(icon => {
+    icon.addEventListener("click", function(event) {
+        event.stopPropagation();
+
+        // Close if the same icon is clicked again
+        if (!helpPopup.hidden &&
+            helpPopup.dataset.activeHelp === this.dataset.help) {
+            helpPopup.hidden = true;
+            return;
+        }
+
+        helpPopupText.textContent = this.dataset.help;
+        helpPopup.dataset.activeHelp = this.dataset.help;
+
+        // Make visible before measuring its dimensions
+        helpPopup.hidden = false;
+
+        const rect = this.getBoundingClientRect();
+        const popupWidth = helpPopup.offsetWidth;
+        const popupHeight = helpPopup.offsetHeight;
+
+        let left = rect.left;
+        let top = rect.bottom + 10;
+
+        // Keep popup inside the screen horizontally
+        left = Math.max(15, Math.min(left, window.innerWidth - popupWidth - 15));
+
+        // Position above the icon if there isn't enough room below
+        if (top + popupHeight > window.innerHeight - 15) {
+            top = rect.top - popupHeight - 10;
+        }
+
+        helpPopup.style.left = `${left}px`;
+        helpPopup.style.top = `${top}px`;
+    });
+});
+
+// Close using the X button
+helpPopupClose.addEventListener("click", function(event) {
+    event.stopPropagation();
+    helpPopup.hidden = true;
+});
+
+// Close when clicking elsewhere
+document.addEventListener("click", function(event) {
+    if (!event.target.closest(".help-icon") &&
+        !event.target.closest("#helpPopup")) {
+        helpPopup.hidden = true;
+    }
+});
+
+// Close using Escape
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        helpPopup.hidden = true;
+    }
 });

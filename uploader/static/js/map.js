@@ -7,6 +7,33 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
 
+function calc_distance(toCalc, center){
+    // calculate the distance for a search result
+    // approximate distance
+    return center.distanceTo([parseFloat(toCalc.lat), parseFloat(toCalc.lon)]);
+}
+
+
+// --- Load and draw St. Lawrence County boundary polygon ---
+fetch('https://nominatim.openstreetmap.org/search?county=St.+Lawrence+County&state=New+York&polygon_geojson=1&format=json')
+    .then(response => response.json())
+    .then(data => {
+        if (data && data.length > 0) {
+            L.geoJSON(data[0].geojson, {
+                style: {
+                    color: '#1a5276',      // Border color
+                    weight: 2.5,           // Border thickness
+                    fillColor: '#3388ff',  // Fill color
+                    fillOpacity: 0.15      // Transparent fill
+                },
+                interactive: false
+            })
+            .addTo(map);
+        }
+    })
+    .catch(err => console.error("Error loading county polygon:", err));
+
+
 var marker = L.marker();
 var lat;
 var lan;
@@ -29,27 +56,38 @@ function searchAddress() {
     save.textContent = " not saved";
     save.style.color = "black";
 
+
+    // For filtering of search to favor canton
+
+    // Create the viewbox to filter search results: <min_longitude>,<max_latitude>,<max_longitude>,<min_latitude>
+    const viewbox = "-77.563477,43.245203,-73.278809,45.521744";
+
+    // Construct the URL
+    const apiUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchInput)}&limit=40&viewbox=${viewbox}&bounded=1`;
+
     // Call Nominatim API
-    fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(searchInput) + '&limit=8')
+    fetch(apiUrl)
         .then(response => response.json())
         .then(data => {
             if (data && data.length > 0) {
-                // Store results
-                currentSearchResults = data;
+                const centerPt = map.getCenter();
+
+                // Sort results closest to map center
+                const sortedResults = [...data].sort((a, b) => {
+                    return calc_distance(a, centerPt) - calc_distance(b, centerPt);
+                });
+
+                // Store sorted results
+                currentSearchResults = sortedResults;
                 selectedResultIndex = -1;
 
                 // Display results in sidebar
-                displaySearchResults(data);
+                displaySearchResults(sortedResults.slice(0, 9));
 
-                // Auto-zoom to first result bounds
-                const firstResult = data[0];
-                const bounds = [
-                    [parseFloat(firstResult.boundingbox[0]), parseFloat(firstResult.boundingbox[2])],
-                    [parseFloat(firstResult.boundingbox[1]), parseFloat(firstResult.boundingbox[3])]
-                ];
-                map.fitBounds(bounds);
+
             } else {
-                alert("Address not found. Please try another search.");
+                document.getElementById('noResults').showModal();
+                //alert("Address not found. Please check your spelling, make the search more generic, or try another search.");
                 resultsSidebar.classList.remove('active');
                 resultsSidebar.innerHTML = '';
             }
