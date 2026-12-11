@@ -153,6 +153,9 @@ def submit_all():
             })
             file_counter += 1
 
+    start_time = request.form.get("start_time")
+    end_time = request.form.get("end_time")
+
     # Fall back to form-submitted hidden inputs if session coords not set
     lat = session.get("latitude") or request.form.get("latitude")
     lon = session.get("longitude") or request.form.get("longitude")
@@ -166,7 +169,9 @@ def submit_all():
         "urbanization": request.form.get("urbanization"),
         "dates": {
             "start_date": request.form.get("start_date"),
-            "end_date": request.form.get("end_date")
+            "end_date": request.form.get("end_date"),
+            "start_time": request.form.get("start_time"),
+             "end_time": request.form.get("end_time")
         },
         "coordinates": {
             "lat": lat,

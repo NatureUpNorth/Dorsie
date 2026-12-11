@@ -129,21 +129,38 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // DATE VALIDATION
+
 const startDate = document.getElementById("start_date");
 const endDate = document.getElementById("end_date");
+const startTime = document.getElementById("start_time");
+const endTime = document.getElementById("end_time");
 const dateError = document.getElementById("dateError");
 
 function validateDates() {
-    if (!startDate.value || !endDate.value) {
+    if (!startDate.value || !endDate.value ||
+        !startTime.value || !endTime.value) {
         dateError.style.display = "none";
-        return;
+        return true;
     }
-    if (endDate.value < startDate.value) {
+
+    const deployment = new Date(`${startDate.value}T${startTime.value}`);
+    const collection = new Date(`${endDate.value}T${endTime.value}`);
+
+    if (collection < deployment) {
         dateError.style.display = "block";
-    } else {
-        dateError.style.display = "none";
+        return false;
     }
+
+    dateError.style.display = "none";
+    return true;
 }
+
+[startDate, endDate, startTime, endTime].forEach(input => {
+    input.addEventListener("change", validateDates);
+});
+
+
+
 
 startDate.addEventListener("change", validateDates);
 endDate.addEventListener("change", validateDates);

@@ -327,13 +327,27 @@
                     <label class="form-label">Start of Camera Deployment</label>
                     <input type="date" id="start_date" name="start_date" class="form-control" required>
                 </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Time of Camera Deployment</label>
+                    <input type="time" id="start_time" name="start_time" class="form-control" required>
+                </div>
+
                 <div class="mb-3">
                     <label class="form-label">End of Camera Deployment</label>
                     <input type="date" id="end_date" name="end_date" class="form-control" required>
-                    <div id="dateError" style="color:red; display:none; margin-top:5px;">
-                        ! End date cannot be before start date.
-                    </div>
                 </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Time of Camera Collection</label>
+                    <input type="time" id="end_time" name="end_time"
+                           class="form-control" required>
+                </div>
+
+                <div id="dateError" class="text-danger" style="display:none;">
+                    ! End date cannot be before start date.
+                </div>
+
             </div>
 
             <!-- Location Section -->
