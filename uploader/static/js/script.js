@@ -129,21 +129,38 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // DATE VALIDATION
+
 const startDate = document.getElementById("start_date");
 const endDate = document.getElementById("end_date");
+const startTime = document.getElementById("start_time");
+const endTime = document.getElementById("end_time");
 const dateError = document.getElementById("dateError");
 
 function validateDates() {
-    if (!startDate.value || !endDate.value) {
+    if (!startDate.value || !endDate.value ||
+        !startTime.value || !endTime.value) {
         dateError.style.display = "none";
-        return;
+        return true;
     }
-    if (endDate.value < startDate.value) {
+
+    const deployment = new Date(`${startDate.value}T${startTime.value}`);
+    const collection = new Date(`${endDate.value}T${endTime.value}`);
+
+    if (collection < deployment) {
         dateError.style.display = "block";
-    } else {
-        dateError.style.display = "none";
+        return false;
     }
+
+    dateError.style.display = "none";
+    return true;
 }
+
+[startDate, endDate, startTime, endTime].forEach(input => {
+    input.addEventListener("change", validateDates);
+});
+
+
+
 
 startDate.addEventListener("change", validateDates);
 endDate.addEventListener("change", validateDates);
@@ -287,6 +304,7 @@ document.addEventListener("DOMContentLoaded", function () {
 const helpPopup = document.getElementById("helpPopup");
 const helpPopupText = document.getElementById("helpPopupText");
 const helpPopupClose = document.querySelector(".help-popup-close");
+const helpPopupImage = document.getElementById("helpPopupImage");
 
 document.querySelectorAll(".help-icon, .habitat-help-icon").forEach(icon => {
     icon.addEventListener("click", function(event) {
@@ -299,8 +317,20 @@ document.querySelectorAll(".help-icon, .habitat-help-icon").forEach(icon => {
             return;
         }
 
-        helpPopupText.textContent = this.dataset.help;
-        helpPopup.dataset.activeHelp = this.dataset.help;
+        // Display the habitat description
+        helpPopupText.textContent = this.dataset.help || "";
+
+        // Display the corresponding habitat picture
+        if (this.dataset.image) {
+            helpPopupImage.src = this.dataset.image;
+            helpPopupImage.alt = "Example of " + this.getAttribute("aria-label").replace(" information", "");
+            helpPopupImage.hidden = false;
+        } else {
+            helpPopupImage.src = "";
+            helpPopupImage.hidden = true;
+        }
+
+        helpPopup.dataset.activeHelp = this.dataset.help || this.dataset.image;
 
         // Make visible before measuring its dimensions
         helpPopup.hidden = false;
@@ -334,6 +364,7 @@ helpPopupClose.addEventListener("click", function(event) {
 // Close when clicking elsewhere
 document.addEventListener("click", function(event) {
     if (!event.target.closest(".help-icon") &&
+        !event.target.closest(".habitat-help-icon") &&
         !event.target.closest("#helpPopup")) {
         helpPopup.hidden = true;
     }

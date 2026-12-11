@@ -75,12 +75,14 @@
                     data-help="Enter your camera information, add any additional comments, and submit your completed observation."
                     aria-label="Submission instructions">?</button>
         </div>
-</div>
+    </div>
 
-<div id="helpPopup" class="help-popup" role="status" hidden>
-    <button type="button" class="help-popup-close" aria-label="Close help">&times;</button>
-    <p id="helpPopupText"></p>
-</div>
+
+    <div id="helpPopup" class="help-popup" role="status" hidden>
+        <button type="button" class="help-popup-close" aria-label="Close help">&times;</button>
+        <p id="helpPopupText"></p>
+        <img id="helpPopupImage" src="" alt="" hidden>
+    </div>
 
     <div class="container mt-0">
 
@@ -188,6 +190,7 @@
                             <label class="form-check-label" for="deciduousForest">Deciduous Forest</label>
                             <button type="button" class="habitat-help-icon"
                                 data-help="A forest dominated by trees that lose their leaves during a particular season, usually autumn. Examples include maple, oak, and birch forests."
+                                data-image="{{ url_for('static', filename='images/habitats/deciduous_forest.jpg') }}"
                                 aria-label="Deciduous Forest information">i</button>
                         </div>
 
@@ -204,6 +207,7 @@
                             <label class="form-check-label" for="evergreenForest">Evergreen Forest</label>
                             <button type="button" class="habitat-help-icon"
                                 data-help="A forest dominated by trees that retain their foliage throughout the year. Examples include forests dominated by pine, spruce, or fir trees."
+                                data-image="{{ url_for('static', filename='images/habitats/evergreen_forest.jpg') }}"
                                 aria-label="Evergreen Forest information">i</button>
                         </div>
 
@@ -212,6 +216,7 @@
                             <label class="form-check-label" for="plantationForest">Plantation Forest</label>
                             <button type="button" class="habitat-help-icon"
                                 data-help="A forest established through the intentional planting and management of trees, often for timber production or other commercial purposes."
+                                data-image="{{ url_for('static', filename='images/habitats/plantation_forest.jpg') }}"
                                 aria-label="Plantation Forest information">i</button>
                         </div>
 
@@ -220,6 +225,7 @@
                             <label class="form-check-label" for="naturalField">Natural Field or Meadow (Old Field)</label>
                             <button type="button" class="habitat-help-icon"
                                 data-help="An open area dominated by grasses, wildflowers, and other non-woody plants, rather than trees. An old field may be land that was previously farmed but has since returned to more natural vegetation."
+                                data-image="{{ url_for('static', filename='images/habitats/natural_field_meadow.jpg') }}"
                                 aria-label="Natural Field or Meadow information">i</button>
                         </div>
 
@@ -228,6 +234,7 @@
                             <label class="form-check-label" for="agriculturalField">Agricultural Field</label>
                             <button type="button" class="habitat-help-icon"
                                 data-help="Land actively used for agricultural activities, such as growing crops or raising livestock. Examples include cultivated crop fields and managed pastures."
+                                data-image="{{ url_for('static', filename='images/habitats/agricultural_field.jpg') }}"
                                 aria-label="Agricultural Field information">i</button>
                         </div>
 
@@ -236,6 +243,7 @@
                             <label class="form-check-label" for="publicPark">Public Park/School Grounds</label>
                             <button type="button" class="habitat-help-icon"
                                 data-help="Outdoor green spaces associated with public parks or school properties. These may include maintained lawns, recreational areas, and landscaped grounds."
+                                data-image="{{ url_for('static', filename='images/habitats/public_park_school.jpg') }}"
                                 aria-label="Public Park and School Grounds information">i</button>
                         </div>
 
@@ -244,6 +252,7 @@
                             <label class="form-check-label" for="homeLawn">Home Lawn</label>
                             <button type="button" class="habitat-help-icon"
                                 data-help="A maintained grassy area surrounding a residential property, typically kept short through regular mowing."
+                                data-image="{{ url_for('static', filename='images/habitats/home_lawn.jpg') }}"
                                 aria-label="Home Lawn information">i</button>
                         </div>
 
@@ -252,6 +261,7 @@
                             <label class="form-check-label" for="garden">Garden</label>
                             <button type="button" class="habitat-help-icon"
                                 data-help="An area where plants are intentionally cultivated, such as flowers, vegetables, herbs, or ornamental shrubs."
+                                data-image="{{ url_for('static', filename='images/habitats/garden.jpg') }}"
                                 aria-label="Garden information">i</button>
                         </div>
 
@@ -260,6 +270,7 @@
                             <label class="form-check-label" for="wetlandEdge">Wetland Edge</label>
                             <button type="button" class="habitat-help-icon"
                                 data-help="The transitional area along the boundary of a wetland, such as a marsh, swamp, or bog, where wetland vegetation meets drier land."
+                                data-image="{{ url_for('static', filename='images/habitats/wetland_edge.jpg') }}"
                                 aria-label="Wetland Edge information">i</button>
                         </div>
 
@@ -268,6 +279,7 @@
                             <label class="form-check-label" for="habitatEdge">Edge Between Two Habitats</label>
                             <button type="button" class="habitat-help-icon"
                                 data-help="An area where two distinct habitat types meet or transition into one another. For example, the boundary between a forest and an open meadow."
+                                data-image="{{ url_for('static', filename='images/habitats/habitat_edge.jpg') }}"
                                 aria-label="Edge Between Two Habitats information">i</button>
                         </div>
 
@@ -315,13 +327,27 @@
                     <label class="form-label">Start of Camera Deployment</label>
                     <input type="date" id="start_date" name="start_date" class="form-control" required>
                 </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Time of Camera Deployment</label>
+                    <input type="time" id="start_time" name="start_time" class="form-control" required>
+                </div>
+
                 <div class="mb-3">
                     <label class="form-label">End of Camera Deployment</label>
                     <input type="date" id="end_date" name="end_date" class="form-control" required>
-                    <div id="dateError" style="color:red; display:none; margin-top:5px;">
-                        ! End date cannot be before start date.
-                    </div>
                 </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Time of Camera Collection</label>
+                    <input type="time" id="end_time" name="end_time"
+                           class="form-control" required>
+                </div>
+
+                <div id="dateError" class="text-danger" style="display:none;">
+                    ! End date cannot be before start date.
+                </div>
+
             </div>
 
             <!-- Location Section -->
