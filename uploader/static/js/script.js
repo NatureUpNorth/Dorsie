@@ -48,6 +48,12 @@ document.getElementById("submitAll").addEventListener("click", function (event) 
         return;
     }
 
+    // Check that collection date and time are not before deployment
+    if (!validateDates()) {
+        document.querySelector('.tab[data-target="dates"]').click();
+        return;
+    }
+
     const tabs = document.querySelectorAll(".tab");
     const sections = document.querySelectorAll(".section");
 
@@ -74,6 +80,7 @@ document.getElementById("submitAll").addEventListener("click", function (event) 
                 const oneChecked = Array.from(group).some(r => r.checked);
                 if (!oneChecked) {
                     sectionValid = false;
+                    formIsValid = false;
                 }
             } else if (!field.value) {
                 sectionValid = false;
@@ -158,12 +165,6 @@ function validateDates() {
 [startDate, endDate, startTime, endTime].forEach(input => {
     input.addEventListener("change", validateDates);
 });
-
-
-
-
-startDate.addEventListener("change", validateDates);
-endDate.addEventListener("change", validateDates);
 
 // UPLOAD SECTION
 const dropArea = document.getElementById('drop-area');
@@ -280,25 +281,42 @@ document.getElementById("imagePreviewModal").onclick = e => {
     if (e.target === document.getElementById("imagePreviewModal")) closePreview();
 };
 
-// CAMERA MODEL
-document.addEventListener("DOMContentLoaded", function () {
-    const radios = document.querySelectorAll('input[name="camera_choice"]');
-    const modelBox = document.getElementById("cameraModelBox");
-    const modelInput = document.getElementById("camera_model");
+// CAMERA BORROWING QUESTION
+const borrowedCameraOptions =
+    document.querySelectorAll('input[name="borrowed_camera"]');
 
-    radios.forEach(radio => {
-        radio.addEventListener("change", function () {
-            if (this.value === "not_borrowed") {
-                modelBox.classList.remove("d-none");
-                modelInput.required = true;
-            } else {
-                modelBox.classList.add("d-none");
-                modelInput.value = "";
-                modelInput.required = false;
-            }
-        });
+const borrowedCameraDetails =
+    document.getElementById("borrowedCameraDetails");
+
+const ownCameraDetails =
+    document.getElementById("ownCameraDetails");
+
+const cameraNumber =
+    document.getElementById("camera_number");
+
+const ownCameraModel =
+    document.getElementById("own_camera_model");
+
+borrowedCameraOptions.forEach(option => {
+    option.addEventListener("change", function () {
+
+        const borrowed = this.value === "yes";
+
+        borrowedCameraDetails.hidden = !borrowed;
+        ownCameraDetails.hidden = borrowed;
+
+        cameraNumber.required = borrowed;
+        ownCameraModel.required = !borrowed;
+
+        // Clear the field that is no longer applicable
+        if (borrowed) {
+            ownCameraModel.value = "";
+        } else {
+            cameraNumber.value = "";
+        }
     });
 });
+
 
 // TAB HELP POPUPS
 const helpPopup = document.getElementById("helpPopup");
@@ -311,8 +329,10 @@ document.querySelectorAll(".help-icon, .habitat-help-icon").forEach(icon => {
         event.stopPropagation();
 
         // Close if the same icon is clicked again
+        const activeHelp = this.dataset.help || this.dataset.image;
+
         if (!helpPopup.hidden &&
-            helpPopup.dataset.activeHelp === this.dataset.help) {
+            helpPopup.dataset.activeHelp === activeHelp) {
             helpPopup.hidden = true;
             return;
         }
@@ -330,7 +350,7 @@ document.querySelectorAll(".help-icon, .habitat-help-icon").forEach(icon => {
             helpPopupImage.hidden = true;
         }
 
-        helpPopup.dataset.activeHelp = this.dataset.help || this.dataset.image;
+        helpPopup.dataset.activeHelp = activeHelp;
 
         // Make visible before measuring its dimensions
         helpPopup.hidden = false;

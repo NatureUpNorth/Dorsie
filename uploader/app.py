@@ -80,6 +80,8 @@ def location():
 def save_dates():
     session["start_date"] = request.form.get("start_date")
     session["end_date"] = request.form.get("end_date")
+    session["start_time"] = request.form.get("start_time")
+    session["end_time"] = request.form.get("end_time")
     return jsonify({"status": "ok"})
 
 @app.route("/save_coordinates", methods=["POST"])
@@ -153,9 +155,6 @@ def submit_all():
             })
             file_counter += 1
 
-    start_time = request.form.get("start_time")
-    end_time = request.form.get("end_time")
-
     # Fall back to form-submitted hidden inputs if session coords not set
     lat = session.get("latitude") or request.form.get("latitude")
     lon = session.get("longitude") or request.form.get("longitude")
@@ -178,9 +177,11 @@ def submit_all():
             "lon": lon
         },
         "camera": {
-            "choice": request.form.get("camera_choice"),
-            "model": request.form.get("camera_model") 
+            "borrowed": request.form.get("borrowed_camera"),
+            "camera_number": request.form.get("camera_number"),
+            "own_camera_model": request.form.get("own_camera_model")
         },
+
         "location_name": request.form.get("location"),
         "comment": request.form.get("comment"),
         "uploaded_files": uploaded_files
