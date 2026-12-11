@@ -199,6 +199,7 @@
                             <label class="form-check-label" for="mixedForest">Mixed Forest</label>
                             <button type="button" class="habitat-help-icon"
                                 data-help="A forest containing a mixture of deciduous trees, which lose their leaves seasonally, and evergreen trees, which retain their foliage throughout the year."
+                                data-image="{{ url_for('static', filename='images/habitats/mixed_forest.jpg') }}"
                                 aria-label="Mixed Forest information">i</button>
                         </div>
 
@@ -382,25 +383,43 @@
             <!-- Submit Section -->
             <div id="submit" class="section">
                 <h3 class="mt-4">Camera Information</h3>
-                <p>What number is written on the camera you borrowed from Nature Up North?<br><small>(Choose one, or select the last option if you did not borrow a camera)</small></p>
 
-                <!-- Camera Options -->
-                <div class="form-check"><input class="form-check-input" type="radio" name="camera_choice" value="1" required><label class="form-check-label">1</label></div>
-                <div class="form-check"><input class="form-check-input" type="radio" name="camera_choice" value="2"><label class="form-check-label">2</label></div>
-                <div class="form-check"><input class="form-check-input" type="radio" name="camera_choice" value="3"><label class="form-check-label">3</label></div>
-                <div class="form-check"><input class="form-check-input" type="radio" name="camera_choice" value="4"><label class="form-check-label">4</label></div>
-                <div class="form-check"><input class="form-check-input" type="radio" name="camera_choice" value="5"><label class="form-check-label">5</label></div>
-                <div class="form-check"><input class="form-check-input" type="radio" name="camera_choice" value="6"><label class="form-check-label">6</label></div>
-                <div class="form-check"><input class="form-check-input" type="radio" name="camera_choice" value="7"><label class="form-check-label">7</label></div>
-                <div class="form-check mb-3">
-                    <input class="form-check-input" type="radio" name="camera_choice" value="not_borrowed" id="notBorrowed">
-                    <label class="form-check-label">I did not borrow a camera from Nature Up North</label>
+                <div class="mb-3">
+                    <label class="form-label">
+                        Did you borrow a camera from Nature Up North?
+                    </label>
+
+                    <div>
+                        <label class="me-3">
+                            <input type="radio" name="borrowed_camera"
+                                   value="yes" required>
+                            Yes
+                        </label>
+
+                        <label>
+                            <input type="radio" name="borrowed_camera"
+                                   value="no" required>
+                            No, I used my own camera
+                        </label>
+                    </div>
                 </div>
 
-                <!-- Model Input (Hidden Initially) -->
-                <div id="cameraModelBox" class="d-none">
-                    <label class="form-label">Please enter the model/make of your trail camera:</label>
-                    <input type="text" class="form-control" id="camera_model" name="camera_model" placeholder="e.g. Bushnell Core DS">
+                <div class="mb-3" id="borrowedCameraDetails" hidden>
+                    <label for="camera_number" class="form-label">
+                        What number is written on the camera you borrowed?
+                    </label>
+                    <input type="text" id="camera_number"
+                           name="camera_number" class="form-control"
+                           placeholder="Enter camera number">
+                </div>
+
+                <div class="mb-3" id="ownCameraDetails" hidden>
+                    <label for="own_camera_model" class="form-label">
+                        What is the make and model of your camera?
+                    </label>
+                    <input type="text" id="own_camera_model"
+                           name="own_camera_model" class="form-control"
+                           placeholder="e.g. Bushnell Core DS">
                 </div>
                 
                 <h3 class="mt-4"> Comments and Submission </h3>

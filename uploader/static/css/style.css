@@ -108,37 +108,7 @@
     --light-tint-green: #b9da97;
 }
 
-body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: linear-gradient(to bottom, var(--light-blue), var(--gray));
-    color: var(--dark);
-    margin: 0;
-}
-body {
-    min-height: 100vh;
-    background: linear-gradient(
-        to bottom,
-        #e3edf0 0%,
-        #aabbb9 45%,
-        #455e52 100%
-    );
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}
 
-.container {
-    background: var(--white);
-    padding: 25px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    border-radius: 0 12px 12px 12px; /* flat top so tabs attach */
-    border-top: none;
-    position: relative;
-    left: -32px;
-    width: calc(100% + 70px);
-    z-index: 1;
-    min-height: 60vh;
-    box-sizing: border-box;
-}
 .container {
     background: var(--white);
     padding: 25px;
@@ -153,13 +123,6 @@ body {
     z-index: 1;
     min-height: 60vh;
     box-sizing: border-box;
-}
-
-.app-title {
-    color: var(--brown);
-    text-align: center;
-    font-weight: bold;
-    margin-bottom: 25px;
 }
 
 .tabs {
